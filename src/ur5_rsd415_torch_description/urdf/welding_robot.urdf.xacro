@@ -23,7 +23,7 @@
   <link name="welding_torch">
     <visual>
       <geometry>
-        <mesh filename="package://weldingscene_description/meshes/torch/torch.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://ur5_rsd415_torch_description/meshes/torch/torch.stl" scale="0.001 0.001 0.001"/>
       </geometry>
       <origin rpy="${pi/2} -0.84997 ${-pi/2}" xyz="0 0 0"/>
       <material name="torch1">
@@ -32,7 +32,7 @@
     </visual>
     <collision>
       <geometry>
-        <mesh filename="package://weldingscene_description/meshes/torch/torch.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://ur5_rsd415_torch_description/meshes/torch/torch.stl" scale="0.001 0.001 0.001"/>
       </geometry>
       <origin rpy="${pi/2} -0.84997 ${-pi/2}" xyz="0 0 0"/>
     </collision>
@@ -55,7 +55,7 @@
   <link name="torchSupport">
     <visual>
       <geometry>
-        <mesh filename="package://weldingscene_description/meshes/torch/torch_support.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://ur5_rsd415_torch_description/meshes/torch/torch_support.stl" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="torchSupport1">
         <color rgba="0.8 0.8 0.8 1.0"/>
@@ -63,7 +63,7 @@
     </visual>
     <collision>
       <geometry>
-        <mesh filename="package://weldingscene_description/meshes/torch/torch_support.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://ur5_rsd415_torch_description/meshes/torch/torch_support.stl" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
   </link>

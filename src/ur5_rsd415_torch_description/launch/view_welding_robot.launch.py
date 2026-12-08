@@ -9,10 +9,10 @@ from launch_ros.substitutions import FindPackageShare
 
 def generate_launch_description():
     description_file = PathJoinSubstitution(
-        [FindPackageShare('weldingscene_description'), 'urdf', 'welding_robot.urdf.xacro']
+        [FindPackageShare('ur5_rsd415_torch_description'), 'urdf', 'welding_robot.urdf.xacro']
     )
     rviz_config = PathJoinSubstitution(
-        [FindPackageShare('weldingscene_description'), 'rviz', 'welding_scene.rviz']
+        [FindPackageShare('ur5_rsd415_torch_description'), 'rviz', 'welding_scene.rviz']
     )
     robot_description = ParameterValue(
         Command([FindExecutable(name='xacro'), ' ', description_file]), value_type=str
