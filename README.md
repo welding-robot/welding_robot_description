@@ -33,37 +33,37 @@ ros2 launch realsense2_description view_camera_model.launch.py camera_model:=d41
 
 ## 3. 可视化焊接机器人场景
 
-`weldingscene_description` 展示 UR5、末端安装的 RealSense D415、焊枪及支架，
+`ur5_rsd415_torch_description` 展示 UR5、末端安装的 RealSense D415、焊枪及支架，
 依赖工作区中的 `ur_description` 和 `realsense2_description`。
 
 目录结构：
 
 ```text
-src/weldingscene_description/
+src/ur5_rsd415_torch_description/
 ├── CMakeLists.txt
 ├── package.xml
 ├── launch/
-│   └── view_weldingrobot.launch.py
+│   └── view_welding_robot.launch.py
 ├── rviz/
 │   └── welding_scene.rviz
 ├── urdf/
-│   └── weldingrobot.urdf.xacro
+│   └── welding_robot.urdf.xacro
 └── meshes/
     └── torch/
         ├── torch.stl
         └── torch_support.stl
 ```
 
-场景由 `src/weldingscene_description/urdf/weldingrobot.urdf.xacro` 组装。
-显示和碰撞几何共用 `src/weldingscene_description/meshes/torch/` 中的网格，
-RViz2 配置位于 `src/weldingscene_description/rviz/welding_scene.rviz`。
+场景由 `src/ur5_rsd415_torch_description/urdf/welding_robot.urdf.xacro` 组装。
+显示和碰撞几何共用 `src/ur5_rsd415_torch_description/meshes/torch/` 中的网格，
+RViz2 配置位于 `src/ur5_rsd415_torch_description/rviz/welding_scene.rviz`。
 
 在已加载 ROS 2 环境的工作区根目录，仅编译场景及其依赖并启动：
 
 ```bash
-colcon build --packages-up-to weldingscene_description
+colcon build --packages-up-to ur5_rsd415_torch_description
 source install/setup.bash
-ros2 launch weldingscene_description view_weldingrobot.launch.py
+ros2 launch ur5_rsd415_torch_description view_welding_robot.launch.py
 ```
 
 启动后会运行 `robot_state_publisher`、`joint_state_publisher_gui` 和 RViz2，
@@ -83,7 +83,7 @@ tool0
 `torch_tcp` 是用于轨迹规划的空 link，由 `robot_state_publisher` 自动发布 TF。
 RViz2 中的 `Torch TCP` 显示项单独显示它的坐标轴和名称：红色为 X，绿色为 Y，蓝色为 Z。
 
-TCP 位姿在 `src/weldingscene_description/urdf/weldingrobot.urdf.xacro` 顶部，
+TCP 位姿在 `src/ur5_rsd415_torch_description/urdf/welding_robot.urdf.xacro` 顶部，
 通过修改 `torch_tcp_xyz`、`torch_tcp_rpy` 的 `default` 值设置，均相对于父坐标系 `welding_torch`：
 
 | 参数 | 默认值 | 单位 |
