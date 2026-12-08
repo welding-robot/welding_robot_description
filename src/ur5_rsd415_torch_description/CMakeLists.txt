@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.8)
-project(weldingscene_description)
+project(ur5_rsd415_torch_description)
 
 find_package(ament_cmake REQUIRED)
 
